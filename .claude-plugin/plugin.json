@@ -1,0 +1,12 @@
+{
+  "name": "blender-object-bundle",
+  "version": "1.0.0",
+  "description": "Claude Code skills to model toy low-poly objects, buildings and vegetation in Blender as Python generator scripts: object-modeling and vegetation-modeling.",
+  "author": {
+    "name": "arthur-pedro"
+  },
+  "homepage": "https://github.com/arthur-pedro/blender-object-bundle",
+  "repository": "https://github.com/arthur-pedro/blender-object-bundle",
+  "license": "MIT",
+  "keywords": ["blender", "3d", "low-poly", "modeling", "procedural", "game-art", "skills"]
+}
