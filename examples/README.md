@@ -1,6 +1,6 @@
 # Examples
 
-Finished pieces made with the two skills for a road-trip game set in Brazil. Each folder has the generator script and
+Finished pieces made with the skills for a road-trip game set in Brazil. Each folder has the generator script and
 a 3/4 render. Every script is standalone: it only imports the skills' `scripts/` folders from this repository and
 Blender's bundled Python.
 
@@ -17,6 +17,7 @@ for your reference and model *that* piece).
 | ![](northeast_house/northeast_house.png) | [`northeast_house`](northeast_house/northeast_house.py) | A Brazilian northeast house with a gabled parapet front, barrel-tile roof, a raised sidewalk, string chairs, mandacaru cacti and a cistern. |
 | ![](corner_store/corner_store.png) | [`corner_store`](corner_store/corner_store.py) | A corner store ("bodega", the sign spells its name) with a chamfered corner, a block-letter sign, roll-up doors, an awning, shelves inside, a family house at the back and a water tower. |
 | ![](street_pole/street_pole.png) | [`street_pole`](street_pole/street_pole.py) | A concrete street light pole that tapers, with a swan-neck arm, a luminaire with an amber lens (separate objects for the housing, lens and bulb) and insulators. |
+| ![](toy_hatchback/toy_hatchback.png) | [`toy_hatchback`](../skills/vehicle-modeling/examples/toy_hatchback.py) | Made with `vehicle-modeling` from a four-view sheet: a boxy 4-door toy hatchback built bottom up (platform, axles and knuckles, springs, wheels, a hollow shell carved by cutters, doors/hood/hatch on hinges, recessed glass, few-vertex flares, lights, interior, camera and cargo slots). The generator lives in the skill's `examples/`; this folder has the renders ([rear](toy_hatchback/toy_hatchback_rear.png)) and the car driving at night in a Unity game, headlights on ([in game](toy_hatchback/toy_hatchback_in_game.png)). |
 | ![](juazeiro_tree/juazeiro_tree.png) | [`juazeiro_tree`](juazeiro_tree/juazeiro_tree.py) | A juazeiro (*Ziziphus joazeiro*), a backcountry tree, made with `vegetation-modeling`: faceted trunk and limbs, fruit clusters, a separate ground with fallen leaves, grass and rocks. The canopy is a set of anchor empties for an engine foliage system, so the render shows the bare structure. |
 
 ## Run one

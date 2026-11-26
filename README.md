@@ -1,12 +1,13 @@
 # blender-object-bundle
 
-Two [Claude Code](https://claude.com/claude-code) skills to model **toy low-poly game art in Blender**, packaged as a
+Three [Claude Code](https://claude.com/claude-code) skills to model **toy low-poly game art in Blender**, packaged as a
 Claude Code plugin:
 
 | Skill | Use it for |
 |---|---|
 | [`object-modeling`](skills/object-modeling/README.md) | Props, furniture, street pieces, houses, shops: anything built. |
 | [`vegetation-modeling`](skills/vegetation-modeling/README.md) | Trees, bushes, cacti, grass, flowers and the ground under them. |
+| [`vehicle-modeling`](skills/vehicle-modeling/README.md) | Cars, vans, trucks: built bottom up like an assembly line, every moving part a separate piece with its pivot. |
 
 Claude does not push vertices by hand. It writes a **Python generator script** (the script is the source, the mesh is
 output), runs it in Blender, checks the mesh is closed, renders it next to your reference and changes numbers until
@@ -19,8 +20,10 @@ Simple chubby shapes with exaggerated proportions; sharp corners or a single str
 shading; details as recesses with straight walls; walls that bend once at the waist; drawn roofs (concave slopes, a
 dipped ridge, curled ends); accessories thickened, fewer and oversized (fat protruding frames, few thick bars, big roof
 plates, oversized lanterns, big-leaf plants); and everything a little crooked at the end, so nothing looks like CAD.
-Trees get faceted trunks, arched limbs and canopies of real diamond leaves. Both skills always start from **your
-reference** (ideally images in 3 views) and model *that* piece in the style; they teach principles, not templates.
+Trees get faceted trunks, arched limbs and canopies of real diamond leaves. Vehicles get caricature proportions
+(big wheels, tall cabin, short overhangs), a hollow body carved by cutters, doors that open on hinges and glass set
+inside thick frames. Every skill starts from **your reference** (ideally images in 3 or 4 views) and models *that*
+piece in the style; they teach principles, not templates. No brand names or logos, ever.
 
 ## Requirements
 - [Claude Code](https://claude.com/claude-code).
@@ -44,7 +47,7 @@ Inside Claude Code:
 /plugin marketplace add arthur-pedro/blender-object-bundle
 /plugin install blender-object-bundle@blender-object-bundle
 ```
-Both skills become available in every project. Update later with `/plugin marketplace update blender-object-bundle`.
+All the skills become available in every project. Update later with `/plugin marketplace update blender-object-bundle`.
 
 ### By hand
 Clone the repository and copy (or symlink) the skill folders into a skills folder:
@@ -53,7 +56,7 @@ Clone the repository and copy (or symlink) the skill folders into a skills folde
 
 ```bash
 git clone https://github.com/arthur-pedro/blender-object-bundle.git
-cp -r blender-object-bundle/skills/object-modeling blender-object-bundle/skills/vegetation-modeling ~/.claude/skills/
+cp -r blender-object-bundle/skills/object-modeling blender-object-bundle/skills/vegetation-modeling \n      blender-object-bundle/skills/vehicle-modeling ~/.claude/skills/
 ```
 
 ## How to use
@@ -62,9 +65,10 @@ Ask in plain words; Claude picks the right skill:
 - "Model this mailbox. The reference is in `refs/mailbox_front.png` and `refs/mailbox_side.png`."
 - "Make a small bakery with a striped awning, like this photo."
 - "I want a palm tree for the beach level."
+- "Model a toy delivery van from this four-view sheet, one stage at a time."
 - "Teach me to model this bench by hand in Blender, step by step."
 
-Or call a skill directly: `/object-modeling` or `/vegetation-modeling` (as a plugin:
+Or call a skill directly: `/object-modeling`, `/vegetation-modeling` or `/vehicle-modeling` (as a plugin:
 `/blender-object-bundle:object-modeling`).
 
 What happens next:
@@ -101,7 +105,8 @@ blender -b --factory-startup -P tools/render_example.py -- examples/half_timbere
 ```
 
 Each skill also ships its own small teaching examples: `skills/object-modeling/examples/street_lamp.py`,
-`skills/object-modeling/examples/cottage.py` and `skills/vegetation-modeling/examples/shade_tree.py`.
+`skills/object-modeling/examples/cottage.py`, `skills/vegetation-modeling/examples/shade_tree.py` and
+`skills/vehicle-modeling/examples/toy_hatchback.py`.
 
 ## Repository layout
 | Path | What it is |
@@ -109,6 +114,7 @@ Each skill also ships its own small teaching examples: `skills/object-modeling/e
 | `.claude-plugin/` | Plugin and marketplace manifests. |
 | `skills/object-modeling/` | `SKILL.md` (the instructions) and `scripts/`: `rings.py` (rings, recesses, bend, mesh check), `workshop.py` (the `Workshop`: crooked boxes, lathe, tubes, tiles, planks, stones; walls by floors, drawn roofs, lean), `architecture.py` (windows, doors, frames, lanterns, roof plates...), `measure.py` (reference import, sections, compare, render). |
 | `skills/vegetation-modeling/` | `SKILL.md`, `scripts/plants.py` (faceted tubes, arched branches, leaves, fruit, grass, rocks, leaf pivots, canopy anchors) and `engine/plant_wind.hlsl` (reference shader: per-leaf wind, see-through dither, stippled shadow). |
+| `skills/vehicle-modeling/` | `SKILL.md`, `scripts/vehicle.py` (section lofts, hollow shell, MANIFOLD cutters, opening panels with hinge pivots, paint by face rule, flattening for FBX) and `examples/toy_hatchback.py` (a 4-door hatchback in 7 stages). |
 | `examples/` | Finished pieces: generator + render each. |
 | `tools/render_example.py` | Runs a generator in a clean scene and renders a framed 3/4 view. |
 
