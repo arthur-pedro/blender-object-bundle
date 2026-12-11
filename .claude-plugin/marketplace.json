@@ -1,0 +1,13 @@
+{
+  "name": "blender-object-bundle",
+  "owner": {
+    "name": "arthur-pedro"
+  },
+  "plugins": [
+    {
+      "name": "blender-object-bundle",
+      "source": "./",
+      "description": "A skill to model toy low-poly objects and buildings in Blender as Python generator scripts."
+    }
+  ]
+}
